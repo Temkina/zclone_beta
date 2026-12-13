@@ -147,8 +147,9 @@ Das Handbuch in der App (*Optionen → Handbuch*) erklärt jeden Schritt.
 
 *ZClone → Freigaben…*
 
-- Einen Provider-Ordner per **WebDAV, HTTP, FTP oder DLNA** bereitstellen – im Netzwerk (nur mit
-  Benutzername und Passwort) oder nur auf diesem PC, wahlweise nur lesend. Nur lesbare Provider sind
+- Einen Provider-Ordner per **WebDAV, HTTP, FTP oder DLNA** bereitstellen – im Netzwerk oder nur auf
+  diesem PC, wahlweise nur lesend. Im Netzwerk brauchen WebDAV, HTTP und FTP Benutzername und Passwort;
+  DLNA ist ohne Anmeldung für alle Geräte im Netzwerk lesbar. Bei DLNA und nur lesbaren Providern gilt
   immer *Nur lesen*.
 - Mehrere Freigaben laufen gleichzeitig und enden mit ZClone.
 - Bei einer Freigabe im Netzwerk fragt Windows beim ersten Start unter Umständen, ob die Windows-Firewall sie
@@ -285,8 +286,8 @@ storage (“providers”) just like with local folders:
   real time, on a schedule or manually, with exclusions.
 - **Explorer context menu:** upload from Windows Explorer, encrypted or not (per-user registry entries,
   only when you enable it).
-- **Shares:** serve a provider folder via WebDAV, HTTP, FTP or DLNA – on the network only with user name
-  and password, or only on this PC, optionally read-only.
+- **Shares:** serve a provider folder via WebDAV, HTTP, FTP or DLNA – on the network (WebDAV, HTTP and FTP
+  with user name and password, DLNA read-only without sign-in) or only on this PC, optionally read-only.
 - **Tray and background:** jobs and mounts keep running without an open window; optional autostart.
 - **Everyday features:** light/dark theme, 12 languages, in-app updates that are verified by their SHA-256
   checksum and keep your settings, log export without credentials.
