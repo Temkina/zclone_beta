@@ -6,17 +6,18 @@ Cloud-Speicher („Provider“) so ein, dass Sie sie wie lokale Ordner nutzen. Z
 - Dateien und Ordner kopieren, verschieben, löschen und umbenennen – auch zwischen PC und Cloud,
 - Ordner einmalig oder automatisch abgleichen (einseitig oder in beide Richtungen),
 - Provider als Windows-Laufwerk einbinden,
+- Provider-Ordner per WebDAV, HTTP, FTP oder DLNA freigeben,
 - aus dem Windows-Explorer per Rechtsklick hochladen, auf Wunsch verschlüsselt.
 
-Unter der Haube arbeitet **rclone-extra** – dasselbe wie in der Android-App
-[ZClone Provider](https://github.com/Temkina/zclone-provider-beta). Damit gehen u. a. Google Drive, OneDrive,
+Unter der Haube arbeitet das offizielle **rclone**, ergänzt nur um das Terabox-Backend aus rclone-extra –
+wie in der Android-App [ZClone Provider](https://zclone-provider.de). Damit gehen u. a. Google Drive, OneDrive,
 Dropbox, Mega, Terabox, WebDAV (Telekom, Nextcloud …), S3-kompatible Speicher und verschlüsselte crypt-Provider.
 
 | | |
 |---|---|
 | **Windows** | Windows 10 und 11, 64 Bit |
 | **Installation** | keine – entpacken und starten; keine .NET-Installation nötig |
-| **Sprachen** | Deutsch und Englisch (*Optionen → Einstellungen → Reiter „ZClone“*) |
+| **Sprachen** | 12 Sprachen mit Länderflagge: Deutsch, Englisch, Spanisch, Französisch, Polnisch, Portugiesisch (Brasilien), Rumänisch, Russisch, Ukrainisch, Arabisch, Japanisch und Chinesisch (*Optionen → Einstellungen → Reiter „ZClone“*, wirksam nach einem Neustart) |
 | **Download** | [Releases auf zclone_beta](https://github.com/Temkina/zclone_beta/releases/latest), Datei `ZClone.zip` |
 | **Konto** | Ein Konto bei uns ist nicht nötig. |
 
@@ -69,7 +70,7 @@ Das Handbuch in der App (*Optionen → Handbuch*) erklärt jeden Schritt.
 - **Mittelleiste** zwischen den Panes: Richtung wählen (→, ←, ↔), Vorschau der Unterschiede (⚖),
   sofort abgleichen (⟳) und neuen Sync-Job anlegen (⊕).
 - **Aufträge-Liste:** alle gespeicherten Sync-Jobs mit Starten, Stoppen, Bearbeiten und Sortieren.
-- **Menüs:** *ZClone* (u. a. Rclone Provider), *Synchronisation*, *Ansicht* (Hell/Dunkel, Ausblenden),
+- **Menüs:** *ZClone* (u. a. Rclone Provider, Freigaben), *Synchronisation*, *Ansicht* (Hell/Dunkel, Ausblenden),
   *Partitionierung* und *Optionen* (Einstellungen, Handbuch, Updates).
 
 ---
@@ -142,6 +143,17 @@ Das Handbuch in der App (*Optionen → Handbuch*) erklärt jeden Schritt.
 - Danach im Explorer Rechtsklick auf Dateien oder Ordner → *ZClone* → Ziel wählen.
 - Eine Sperrdatei verhindert, dass sich zwei Uploads zum selben Ziel überschneiden.
 
+### Freigaben
+
+*ZClone → Freigaben…*
+
+- Einen Provider-Ordner per **WebDAV, HTTP, FTP oder DLNA** bereitstellen – im Netzwerk (nur mit
+  Benutzername und Passwort) oder nur auf diesem PC, wahlweise nur lesend. Nur lesbare Provider sind
+  immer *Nur lesen*.
+- Mehrere Freigaben laufen gleichzeitig und enden mit ZClone.
+- Bei einer Freigabe im Netzwerk fragt Windows beim ersten Start unter Umständen, ob die Windows-Firewall sie
+  zulassen soll – ZClone ändert die Firewall nicht selbst.
+
 ### Systray und Hintergrund
 
 - Auf Wunsch legt sich ZClone beim Schließen oder Minimieren ins Systray neben der Uhr. **Autostart** lässt
@@ -156,7 +168,9 @@ Das Handbuch in der App (*Optionen → Handbuch*) erklärt jeden Schritt.
 - **Partitionierung:** *Partitionierung → Windows-Datenträgerverwaltung öffnen…* startet die
   Datenträgerverwaltung von Windows. Eine eigene Sicherung oder Partitionierung bringt ZClone nicht mit.
 - **Updates:** *Optionen → Nach Updates suchen…* prüft dieses Repository. ZClone lädt die neue Version,
-  ersetzt nur die Programmdateien und startet neu – Einstellungen, Zugangsdaten und Protokolle bleiben.
+  prüft sie auf Vollständigkeit und anhand ihrer SHA-256-Prüfsumme aus dem Release (bei einer Abweichung
+  wird nichts installiert), ersetzt nur die Programmdateien und startet neu – Einstellungen, Zugangsdaten
+  und Protokolle bleiben.
 - **Mega über MEGAcmd (optional):** Statt des eingebauten Mega-Zugangs geht auch die WebDAV-Brücke von
   MEGAcmd, wenn MEGAcmd installiert ist.
 
@@ -191,6 +205,7 @@ Funktionen schreiben außerhalb davon – jeweils erst, wenn Sie sie einschalten
 | **Explorer-Kontextmenü** | Einträge unter `HKEY_CURRENT_USER` (ein Rechtsklick-Menü geht unter Windows nur über die Registry); beim Ausschalten werden sie wieder entfernt |
 | **Als Laufwerk einbinden** | braucht WinFsp, das Sie selbst installieren |
 | **Datenträgerverwaltung** | Windows fragt eventuell nach Administratorrechten |
+| **Freigaben im Netzwerk** | keine; Windows fragt beim ersten Start eventuell, ob die Firewall sie zulassen soll |
 
 ---
 
@@ -210,13 +225,12 @@ Funktionen schreiben außerhalb davon – jeweils erst, wenn Sie sie einschalten
 
 ## Zusammenspiel mit ZClone Provider (Android)
 
-- **Gleiches rclone:** Beide nutzen rclone-extra von gulp79, also auch dessen Zusatz-Provider, die das
-  normale rclone nicht kennt.
+- **Gleiches rclone:** Beide nutzen das offizielle rclone mit dem Terabox-Backend aus rclone-extra von
+  gulp79.
 - **Provider übertragen:** Die `rclone.conf` aus `Konfiguration\Rclone` lässt sich in der App importieren
   (mit Auswahl einzelner Provider); in der App exportierte lassen sich am PC dort ablegen.
 - **Verschlüsselte Konfiguration:** Beide verstehen das Format von rclone.
-- **Releases:** Die Android-App erscheint in einem eigenen Repository,
-  [zclone-provider-beta](https://github.com/Temkina/zclone-provider-beta).
+- **Die Android-App:** Informationen unter [zclone-provider.de](https://zclone-provider.de).
 
 ---
 
@@ -224,6 +238,7 @@ Funktionen schreiben außerhalb davon – jeweils erst, wenn Sie sie einschalten
 
 - **Echtzeit und Geplant** laufen nur, solange ZClone geöffnet ist oder per Autostart im Systray mitläuft.
 - **Laufwerke** gehen nur mit installiertem WinFsp.
+- **Freigaben** laufen nur, solange ZClone läuft.
 - **Umbenennen eines Providers** geht nicht bei verschlüsselter Konfiguration (vorher die Verschlüsselung
   aufheben) und nicht, solange er als Laufwerk eingebunden ist.
 - **crypt-Passwort vergessen:** Ohne Passwort sind verschlüsselte Daten verloren – auch der Anbieter kann
@@ -246,9 +261,12 @@ Funktionen schreiben außerhalb davon – jeweils erst, wenn Sie sie einschalten
 - **ZClone:** © 2026 Temkina, alle Rechte vorbehalten, eigene Lizenzvereinbarung
   (im ZIP unter `Dokumentation\Lizenzen\ZClone-LICENSE.txt`). Unterstützen können Sie das Projekt freiwillig
   über *Optionen → Einstellungen → Reiter „Sponsor“*.
-- **rclone-extra** von [gulp79](https://github.com/gulp79/rclone-extra), basierend auf
-  [rclone](https://rclone.org/) © Nick Craig-Wood (MIT), unverändert mitgeliefert unter
-  `Programme\Rclone\rclone.exe` (Lizenztext unter `Dokumentation\Lizenzen\Rclone-LICENSE.txt`).
+- **rclone:** offizielles [rclone](https://rclone.org/) © Nick Craig-Wood (MIT), aus dem offiziellen Quellcode
+  gebaut und nur um das Terabox-Backend aus [rclone-extra](https://github.com/gulp79/rclone-extra) von gulp79
+  (ebenfalls MIT) ergänzt; mitgeliefert unter `Programme\Rclone\rclone.exe` (Lizenztext unter
+  `Dokumentation\Lizenzen\Rclone-LICENSE.txt`).
+- **flag-icons** von [lipis](https://github.com/lipis/flag-icons) (MIT) für die Länderflaggen der
+  Sprachauswahl, in `ZClone.exe` eingebettet (Lizenztext unter `Dokumentation\Lizenzen\flag-icons-LICENSE.txt`).
 
 ---
 
@@ -267,10 +285,13 @@ storage (“providers”) just like with local folders:
   real time, on a schedule or manually, with exclusions.
 - **Explorer context menu:** upload from Windows Explorer, encrypted or not (per-user registry entries,
   only when you enable it).
+- **Shares:** serve a provider folder via WebDAV, HTTP, FTP or DLNA – on the network only with user name
+  and password, or only on this PC, optionally read-only.
 - **Tray and background:** jobs and mounts keep running without an open window; optional autostart.
-- **Everyday features:** light/dark theme, German and English, in-app updates that keep your settings,
-  log export without credentials.
+- **Everyday features:** light/dark theme, 12 languages, in-app updates that are verified by their SHA-256
+  checksum and keep your settings, log export without credentials.
 
-It uses the same **rclone-extra** build as the Android app ZClone Provider. No installation, no accounts,
+It uses the official **rclone** with only the Terabox backend from rclone-extra added – the same as the
+Android app ZClone Provider. No installation, no accounts,
 no tracking; all data stays in the program folder.
 Download: [zclone_beta releases](https://github.com/Temkina/zclone_beta/releases/latest) (`ZClone.zip`).
